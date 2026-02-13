@@ -1,0 +1,9 @@
+{
+  "id": "floating-audio-player",
+  "name": "Floating Audio Player",
+  "version": "1.0.0",
+  "minAppVersion": "1.0.0",
+  "description": "Floating audio player that persists while scrolling in reading mode",
+  "author": "Jacey",
+  "isDesktopOnly": false
+}

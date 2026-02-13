@@ -1,0 +1,231 @@
+/* Floating Audio Player - styles.css */
+
+/* ======= Base (hidden) ======= */
+.floating-audio-player {
+  position: fixed;
+  bottom: 0;
+  z-index: 10000;
+  display: none;
+  align-items: center;
+  box-sizing: border-box;
+  color: var(--text-muted);
+}
+
+.floating-audio-player.fap-visible {
+  display: flex;
+}
+
+/* ======= Desktop ======= */
+.floating-audio-player {
+  height: 40px;
+  padding: 0 12px;
+  gap: 6px;
+  background: var(--background-secondary);
+  border-top: 1px solid var(--background-modifier-border);
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Buttons */
+.floating-audio-player button {
+  background: none;
+  border: none;
+  color: var(--text-normal);
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 4px;
+  line-height: 1;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.floating-audio-player button:hover {
+  background: var(--background-modifier-hover);
+}
+
+.floating-audio-player button:active {
+  opacity: 0.7;
+}
+
+.floating-audio-player button svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Minimize: desktop hidden */
+.floating-audio-player .fap-minimize {
+  display: none;
+}
+
+/* Progress bar */
+.floating-audio-player .fap-progress {
+  flex: 1;
+  height: 6px;
+  min-width: 60px;
+  background: var(--background-modifier-border);
+  border-radius: 3px;
+  cursor: pointer;
+  position: relative;
+  margin: 0 4px;
+}
+
+.floating-audio-player .fap-progress-fill {
+  height: 100%;
+  background: var(--interactive-accent);
+  border-radius: 3px;
+  width: 0%;
+  pointer-events: none;
+}
+
+/* Time */
+.floating-audio-player .fap-time {
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+/* Close */
+.floating-audio-player .fap-close svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ======= Mobile (shared) ======= */
+.is-mobile .floating-audio-player {
+  bottom: auto;
+  border-top: none;
+}
+
+/* ======= Mobile Collapsed (pill in header) ======= */
+.is-mobile .floating-audio-player.fap-collapsed {
+  /* top set by JS to align with view-header */
+  left: 50% !important;
+  transform: translateX(-50%);
+  width: auto !important;
+  right: auto;
+  height: 32px;
+  padding: 0 10px 0 6px;
+  gap: 5px;
+  border-radius: 16px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+}
+
+.is-mobile .fap-collapsed button {
+  padding: 3px;
+}
+
+.is-mobile .fap-collapsed button svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Hide extras in collapsed */
+.is-mobile .fap-collapsed .fap-back,
+.is-mobile .fap-collapsed .fap-fwd,
+.is-mobile .fap-collapsed .fap-close,
+.is-mobile .fap-collapsed .fap-minimize,
+.is-mobile .fap-collapsed .fap-duration {
+  display: none !important;
+}
+
+/* Collapsed progress: thin inline */
+.is-mobile .fap-collapsed .fap-progress {
+  min-width: 50px;
+  max-width: 90px;
+  height: 3px;
+  border-radius: 2px;
+  margin: 0 2px;
+}
+
+.is-mobile .fap-collapsed .fap-progress-fill {
+  border-radius: 2px;
+}
+
+.is-mobile .fap-collapsed .fap-time {
+  font-size: 10px;
+}
+
+/* ======= Mobile Expanded (dropdown card below header) ======= */
+.is-mobile .floating-audio-player.fap-expanded {
+  /* top set by JS to sit below view-header */
+  left: 8px !important;
+  right: 8px;
+  width: calc(100% - 16px) !important;
+  transform: none;
+  height: auto;
+  padding: 10px 12px 12px;
+  gap: 8px;
+  border-radius: 14px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.16);
+  flex-wrap: wrap;
+  animation: fap-drop 0.2s ease-out;
+}
+
+/* Progress bar: own row on top */
+.is-mobile .fap-expanded .fap-progress {
+  order: -1;
+  flex-basis: 100%;
+  height: 10px;
+  border-radius: 5px;
+  margin: 0 0 2px 0;
+}
+
+.is-mobile .fap-expanded .fap-progress-fill {
+  border-radius: 5px;
+}
+
+/* Expanded touch targets */
+.is-mobile .fap-expanded button {
+  padding: 6px;
+}
+
+.is-mobile .fap-expanded button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.is-mobile .fap-expanded .fap-playpause svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Time fills center */
+.is-mobile .fap-expanded .fap-time {
+  flex: 1;
+  text-align: center;
+  font-size: 12px;
+}
+
+/* Minimize visible */
+.is-mobile .fap-expanded .fap-minimize {
+  display: flex;
+  margin-left: auto;
+}
+
+.is-mobile .fap-expanded .fap-close {
+  margin-left: 0;
+}
+
+.is-mobile .fap-expanded .fap-close svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Drop-down animation from header */
+@keyframes fap-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
